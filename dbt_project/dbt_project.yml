@@ -1,0 +1,22 @@
+name: 'remote_jobs_elt'
+version: '1.0.0'
+config-version: 2
+
+profile: 'remote_jobs_elt'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  remote_jobs_elt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

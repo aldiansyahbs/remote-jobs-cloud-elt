@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: raw_jobs
+    description: "Raw multi-source remote job postings ingested into BigQuery."
+    database: "{{ env_var('GCP_PROJECT_ID') }}"
+    schema: "{{ env_var('GCP_DATASET_RAW', 'raw_jobs') }}"
+    tables:
+      - name: job_postings
+        description: "Harmonized raw job postings from Remotive and Himalayas."
+        columns:
+          - name: job_key
+            description: "Deterministic primary key (<source>:<source_job_id>)."
+            data_tests:
+              - not_null
+              - unique

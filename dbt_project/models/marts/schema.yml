@@ -1,0 +1,169 @@
+version: 2
+
+models:
+  - name: dim_companies
+    description: "Company dimension with posting volume, Indonesia eligibility, and salary transparency metrics."
+    columns:
+      - name: company_id
+        description: "Primary key for companies."
+        data_tests:
+          - unique
+          - not_null
+      - name: company_name
+        description: "Canonical display name for the company."
+        data_tests:
+          - not_null
+      - name: total_postings
+        description: "Total distinct job postings observed for the company."
+        data_tests:
+          - not_null
+      - name: primary_role_domain
+        description: "Most frequent role_domain hired by the company."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Data & Analytics'
+                  - 'AI & ML'
+                  - 'Cloud & DevOps'
+                  - 'Software Engineering'
+                  - 'Product & Design'
+                  - 'Business & Ops'
+                  - 'Other'
+
+  - name: fct_job_postings
+    description: "Fact table of remote job postings enriched with 12 technical skill flags."
+    columns:
+      - name: job_key
+        description: "Primary key for job postings."
+        data_tests:
+          - unique
+          - not_null
+      - name: company_id
+        description: "Foreign key to dim_companies.company_id."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_companies')
+                field: company_id
+      - name: source
+        description: "Origin job feed."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['remotive', 'himalayas']
+      - name: role_domain
+        description: "Classified role family."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Data & Analytics'
+                  - 'AI & ML'
+                  - 'Cloud & DevOps'
+                  - 'Software Engineering'
+                  - 'Product & Design'
+                  - 'Business & Ops'
+                  - 'Other'
+      - name: region_scope
+        description: "Normalized geographic eligibility scope."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Worldwide'
+                  - 'APAC / Indonesia'
+                  - 'EMEA'
+                  - 'Americas'
+                  - 'Other / Specific'
+      - name: is_indonesia_eligible
+        description: "Whether the posting is eligible for candidates in Indonesia."
+        data_tests:
+          - not_null
+
+  - name: mart_market_kpis
+    description: "Pre-aggregated KPI mart by published_date, source, role_domain, region_scope, and is_indonesia_eligible."
+    columns:
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['remotive', 'himalayas']
+      - name: role_domain
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Data & Analytics'
+                  - 'AI & ML'
+                  - 'Cloud & DevOps'
+                  - 'Software Engineering'
+                  - 'Product & Design'
+                  - 'Business & Ops'
+                  - 'Other'
+      - name: region_scope
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Worldwide'
+                  - 'APAC / Indonesia'
+                  - 'EMEA'
+                  - 'Americas'
+                  - 'Other / Specific'
+      - name: is_indonesia_eligible
+        data_tests:
+          - not_null
+      - name: job_count
+        data_tests:
+          - not_null
+
+  - name: mart_skill_demand
+    description: "Long-format skill demand mart (1 row per skill_name, role_domain, is_indonesia_eligible)."
+    columns:
+      - name: skill_name
+        data_tests:
+          - not_null
+      - name: skill_category
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Warehouse & Transformation'
+                  - 'Cloud & Infra'
+                  - 'Programming & Query'
+                  - 'BI & AI'
+      - name: role_domain
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Data & Analytics'
+                  - 'AI & ML'
+                  - 'Cloud & DevOps'
+                  - 'Software Engineering'
+                  - 'Product & Design'
+                  - 'Business & Ops'
+                  - 'Other'
+      - name: is_indonesia_eligible
+        data_tests:
+          - not_null
+      - name: mention_count
+        data_tests:
+          - not_null
+      - name: segment_job_count
+        data_tests:
+          - not_null
+      - name: mention_rate_pct
+        data_tests:
+          - not_null

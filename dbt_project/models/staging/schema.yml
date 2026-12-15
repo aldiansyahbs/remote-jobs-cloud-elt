@@ -1,0 +1,52 @@
+version: 2
+
+models:
+  - name: stg_remote_jobs
+    description: "Cleaned, deduplicated, and enriched remote job postings view."
+    columns:
+      - name: job_key
+        description: "Deterministic primary key (<source>:<source_job_id>)."
+        data_tests:
+          - unique
+          - not_null
+      - name: company_id
+        description: "Deterministic MD5 surrogate key for normalized company_name."
+        data_tests:
+          - not_null
+      - name: source
+        description: "Origin job feed."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['remotive', 'himalayas']
+      - name: role_domain
+        description: "Classified role family."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Data & Analytics'
+                  - 'AI & ML'
+                  - 'Cloud & DevOps'
+                  - 'Software Engineering'
+                  - 'Product & Design'
+                  - 'Business & Ops'
+                  - 'Other'
+      - name: region_scope
+        description: "Normalized geographic eligibility scope."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 'Worldwide'
+                  - 'APAC / Indonesia'
+                  - 'EMEA'
+                  - 'Americas'
+                  - 'Other / Specific'
+      - name: is_indonesia_eligible
+        description: "Whether the posting is eligible for candidates in Indonesia."
+        data_tests:
+          - not_null
