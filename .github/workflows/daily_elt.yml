@@ -23,7 +23,7 @@ jobs:
       GCP_DATASET_RAW: raw_jobs
       GCP_DATASET_MARTS: analytics_marts
       GCP_LOCATION: US
-      GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/gcp-key.json
+      GOOGLE_APPLICATION_CREDENTIALS: /tmp/gcp-key.json
 
     steps:
       - name: Checkout repository
@@ -49,8 +49,8 @@ jobs:
             echo "::error::GitHub secret GCP_SA_KEY is missing or empty."
             exit 1
           fi
-          printf '%s' "$GCP_SA_KEY" > "${GOOGLE_APPLICATION_CREDENTIALS}"
-          chmod 600 "${GOOGLE_APPLICATION_CREDENTIALS}"
+          printf '%s' "$GCP_SA_KEY" > /tmp/gcp-key.json
+          chmod 600 /tmp/gcp-key.json
 
       - name: Run multi-source ingestion (Remotive + Himalayas -> BigQuery)
         run: python ingestion/extract_load.py
@@ -66,4 +66,4 @@ jobs:
 
       - name: Clean up temporary GCP credentials
         if: always()
-        run: rm -f "${GOOGLE_APPLICATION_CREDENTIALS}"
+        run: rm -f /tmp/gcp-key.json
