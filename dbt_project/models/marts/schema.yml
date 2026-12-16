@@ -77,7 +77,7 @@ models:
               arguments:
                 values:
                   - 'Worldwide'
-                  - 'APAC / Indonesia'
+                  - 'APAC'
                   - 'EMEA'
                   - 'Americas'
                   - 'Other / Specific'
@@ -115,7 +115,7 @@ models:
               arguments:
                 values:
                   - 'Worldwide'
-                  - 'APAC / Indonesia'
+                  - 'APAC'
                   - 'EMEA'
                   - 'Americas'
                   - 'Other / Specific'

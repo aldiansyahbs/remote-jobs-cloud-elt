@@ -112,7 +112,7 @@ SELECT
         WHEN REGEXP_CONTAINS(
             _location_lower,
             r'\b(indonesia|apac|asia|southeast asia|south east asia|sea|asean|singapore|malaysia|philippines|vietnam|thailand|australia|new zealand|india|japan|korea|taiwan|hong kong)\b'
-        ) THEN 'APAC / Indonesia'
+        ) THEN 'APAC'
         WHEN REGEXP_CONTAINS(
             _location_lower,
             r'\b(emea|europe|eu|uk|united kingdom|england|scotland|ireland|germany|france|netherlands|spain|portugal|italy|poland|sweden|norway|denmark|finland|switzerland|austria|belgium|czech|romania|ukraine|israel|uae|dubai|south africa|africa|middle east)\b'
